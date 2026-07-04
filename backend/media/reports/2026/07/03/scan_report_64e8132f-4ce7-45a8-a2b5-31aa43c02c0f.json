@@ -1,0 +1,425 @@
+{
+  "scan_id": "64e8132f-4ce7-45a8-a2b5-31aa43c02c0f",
+  "website": {
+    "name": "BGISP",
+    "url": "https://ims.cegisbd.com:8092"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T15:14:08.363989+00:00",
+    "completed_at": "2026-07-03T15:14:43.757627+00:00",
+    "duration": 35.393638,
+    "security_score": 2
+  },
+  "summary": {
+    "total_vulnerabilities": 48,
+    "by_severity": {
+      "critical": 1,
+      "high": 7,
+      "medium": 21,
+      "low": 11,
+      "info": 8
+    },
+    "by_module": {
+      "Port": 2,
+      "RateLimit": 1,
+      "Directory": 22,
+      "DNS": 4,
+      "Header": 11,
+      "Cookie": 1,
+      "Performance": 1,
+      "HTTPMethods": 2,
+      "Technology": 1,
+      "CORS": 1,
+      "SSL": 2
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /health",
+      "description": "Path /health returned HTTP 200",
+      "recommendation": "Review if /health should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /crossdomain.xml",
+      "description": "Path /crossdomain.xml returned HTTP 200",
+      "recommendation": "Review if /crossdomain.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returned HTTP 200",
+      "recommendation": "Review if /sitemap.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Review if /robots.txt should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /uploads",
+      "description": "Path /uploads returned HTTP 200",
+      "recommendation": "Review if /uploads should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /wp-content",
+      "description": "Path /wp-content returned HTTP 200",
+      "recommendation": "Review if /wp-content should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /dev",
+      "description": "Path /dev returned HTTP 200",
+      "recommendation": "Review if /dev should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /staging",
+      "description": "Path /staging returned HTTP 200",
+      "recommendation": "Review if /staging should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /test",
+      "description": "Path /test returned HTTP 200",
+      "recommendation": "Review if /test should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /debug",
+      "description": "Path /debug returned HTTP 200",
+      "recommendation": "Review if /debug should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /docs",
+      "description": "Path /docs returned HTTP 200",
+      "recommendation": "Review if /docs should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /swagger",
+      "description": "Path /swagger returned HTTP 200",
+      "recommendation": "Review if /swagger should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /graphql",
+      "description": "Path /graphql returned HTTP 200",
+      "recommendation": "Review if /graphql should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /api",
+      "description": "Path /api returned HTTP 200",
+      "recommendation": "Review if /api should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Content-Security-Policy",
+      "description": "Prevents XSS and data injection attacks by controlling resource loading",
+      "recommendation": "Implement Content-Security-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "Cookie",
+      "severity": "low",
+      "title": "No Cookies Set",
+      "description": "No cookies found in response headers",
+      "recommendation": "If using cookies, ensure proper security flags are set",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Technology Information Disclosure",
+      "description": "X-Powered-By reveals: ASP.NET",
+      "recommendation": "Remove X-Powered-By header",
+      "evidence": "ASP.NET"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: Microsoft-IIS/10.0",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "Microsoft-IIS/10.0"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Referrer-Policy",
+      "description": "Controls how much referrer information is shared",
+      "recommendation": "Implement Referrer-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Prevents MIME type sniffing",
+      "recommendation": "Implement X-Content-Type-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Frame-Options",
+      "description": "Prevents clickjacking by controlling iframe embedding",
+      "recommendation": "Implement X-Frame-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.61ms, HTTP: 732.92ms, HTTPS: 387.26ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.61ms, TTFB=732.92ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "Directory Scan Complete",
+      "description": "Found 0 critical, 7 high, 14 medium, 0 restricted paths",
+      "recommendation": "Review exposed paths and restrict access where needed",
+      "evidence": ""
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "HTTP Methods Detected",
+      "description": "Allowed methods: OPTIONS, TRACE, GET, HEAD, POST",
+      "recommendation": "Review allowed methods for security",
+      "evidence": "OPTIONS, TRACE, GET, HEAD, POST"
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 2 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "ASP.NET, Microsoft IIS"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 1 A record(s): 202.53.173.185",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "TLS 1.2 Detected",
+      "description": "Using TLS 1.2 (secure but not latest)",
+      "recommendation": "Consider upgrading to TLS 1.3 for better performance",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "SSL Certificate Valid",
+      "description": "Certificate valid for 170 more days",
+      "recommendation": "Continue to monitor certificate expiry",
+      "evidence": "Expires on 2026-12-20 23:59:59"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /server-status",
+      "description": "Administrative path /server-status is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /server-status",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /actuator",
+      "description": "Administrative path /actuator is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /actuator",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /console",
+      "description": "Administrative path /console is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /console",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /login",
+      "description": "Administrative path /login is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /login",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /administrator",
+      "description": "Administrative path /administrator is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /administrator",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /wp-admin",
+      "description": "Administrative path /wp-admin is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /wp-admin",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /admin",
+      "description": "Administrative path /admin is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /admin",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "critical",
+      "title": "Dangerous Method Enabled: TRACE",
+      "description": "TRACE method is allowed. This can be used for cross-site tracing attacks.",
+      "recommendation": "Disable TRACE method immediately",
+      "evidence": "TRACE found in Allow header"
+    }
+  ],
+  "generated_at": "2026-07-03T21:14:43.767019"
+}

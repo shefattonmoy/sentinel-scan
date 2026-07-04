@@ -1,0 +1,42 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+Directory,medium,Exposed Path: /health,Path /health returned HTTP 301,Review if /health should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /crossdomain.xml,Path /crossdomain.xml returned HTTP 200,Review if /crossdomain.xml should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /sitemap.xml,Path /sitemap.xml returned HTTP 200,Review if /sitemap.xml should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /robots.txt,Path /robots.txt returned HTTP 200,Review if /robots.txt should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /docs,Path /docs returned HTTP 301,Review if /docs should be publicly accessible,HTTP 301
+Sitemap,medium,Broken Links in Sitemap,2 out of 10 sampled URLs returned errors,Fix broken links in sitemap,
+Redirect,medium,Mixed Content Detected,Page loads resources over HTTP,Use HTTPS for all resources,HTTP resources loaded on HTTPS page
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+Cookie,medium,Cookie Missing SameSite Attribute: __Secure-BUCKET,"The ""__Secure-BUCKET"" cookie does not specify SameSite attribute",Set SameSite to Lax or Strict to prevent CSRF attacks,"Cookie: __Secure-BUCKET=CLcD; expires=Wed, 30-Dec-2026 13:20:23 GMT; path=/; domain=.google.com; Secure; HttpOnly"
+Cookie,medium,Cookie Missing SameSite Attribute: NID,"The ""NID"" cookie does not specify SameSite attribute",Set SameSite to Lax or Strict to prevent CSRF attacks,"Cookie: NID=532=YtD4CgSX1fONuixI3fBns3dlpJ8-FdmpsybKW75ydM51nJ4W4T1TYe88xOO15l8k1rzGyzr2WJ0bojn0CqvBHkipWWERRBwSsrDtvN-xikdHRcr0VxL3M7OSm2lmxlxdKuzabqcaxAu6LV9RVOlagXP23gMHSOInUKuZJbqw6Ismi5Av9MGIJdUn3CU-TuZo0F0BX2S7haA7FANhedKLAJw; expires=Sat, 02-Jan-2027 13:20:23 GMT; path=/; domain=.google.com; HttpOnly"
+Cookie,medium,Cookie Missing HttpOnly Flag: __Secure-STRP,"The ""__Secure-STRP"" cookie does not have the HttpOnly flag",Set HttpOnly flag to prevent JavaScript access to cookies,"Cookie: __Secure-STRP=ANmZwa1K2kDpw2dDJJXYrsYPmjz0-B5R0ITSWl08rDhOtrQ28yt4C3PikeqQq4EN22v-Hh08pjpF4ryteyRNM0WeKntojWgDvA; expires=Fri, 03-Jul-2026 13:25:23 GMT; path=/; domain=.google.com; Secure; SameSite=strict"
+Header,medium,Missing Strict-Transport-Security,Enforces HTTPS connections and prevents SSL stripping,Implement Strict-Transport-Security header with appropriate values,Header not present in response
+Header,medium,Missing Content-Security-Policy,Prevents XSS and data injection attacks by controlling resource loading,Implement Content-Security-Policy header with appropriate values,Header not present in response
+Robots,low,Sensitive Path in robots.txt: /api,Sensitive path disallowed: /maps/api/js/,This may reveal sensitive directories to attackers,/maps/api/js/
+Robots,low,Sensitive Path in robots.txt: /test,Sensitive path disallowed: /urchin_test/,This may reveal sensitive directories to attackers,/urchin_test/
+Robots,low,Sensitive Path in robots.txt: /db,Sensitive path disallowed: /maps/reserve/feedback,This may reveal sensitive directories to attackers,/maps/reserve/feedback
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+SSL,low,SSL Certificate Expiring,Certificate expires in 65 days,Plan to renew your SSL certificate,Expires on 2026-09-07 08:41:53
+Header,low,Server Information Disclosure,Server header reveals: gws,Remove or obfuscate the Server header,gws
+Header,low,Missing Cross-Origin-Resource-Policy,Controls cross-origin resource sharing,Implement Cross-Origin-Resource-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Opener-Policy,Controls cross-origin window interactions,Implement Cross-Origin-Opener-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Header,low,Missing Permissions-Policy,Controls which browser features and APIs can be used,Implement Permissions-Policy header with appropriate values,Header not present in response
+Header,low,Missing Referrer-Policy,Controls how much referrer information is shared,Implement Referrer-Policy header with appropriate values,Header not present in response
+Header,low,Missing X-Content-Type-Options,Prevents MIME type sniffing,Implement X-Content-Type-Options header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.57ms, HTTP: 500.97ms, HTTPS: 593.99ms",Monitor performance for optimal user experience,"DNS=0.57ms, TTFB=500.97ms"
+Directory,info,Directory Scan Complete,"Found 0 critical, 0 high, 5 medium, 0 restricted paths",Review exposed paths and restrict access where needed,
+Sitemap,info,Sitemap Found,Sitemap at /sitemap.xml contains 21 URLs,Ensure sitemap is up to date,21 pages indexed
+Robots,info,Sitemaps Found,Found 1 sitemap(s),Review sitemaps for completeness,https://www.google.com/sitemap.xml
+Robots,info,Disallowed Paths Found,Found 177 disallowed paths,Review disallowed paths for sensitive information,"/search, /sdch, /groups, /index.html?, /?, /?hl=*&, /?hl=*&*&gws_rd=ssl, /imgres, /u/, /setprefs"
+HTTPMethods,info,OPTIONS Method Not Supported,Server did not return Allow or Public headers,"This is generally safe, but verify manually",
+Technology,info,No Technologies Detected,Could not identify specific technologies,This may indicate good security practices,
+DNS,info,A Records Found,"Found 8 A record(s): 142.251.153.119, 142.251.151.119, 142.251.155.119",Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,Modern TLS Version,Using TLS 1.3 (latest version),Excellent! Continue using TLS 1.3,
+Header,info,X-Frame-Options Properly Configured,X-Frame-Options set to SAMEORIGIN,Continue to maintain this header,SAMEORIGIN
+Cookie,high,Cookie Missing Secure Flag: NID,"The ""NID"" cookie does not have the Secure flag set",Set Secure flag on all cookies to prevent transmission over HTTP,"Cookie: NID=532=YtD4CgSX1fONuixI3fBns3dlpJ8-FdmpsybKW75ydM51nJ4W4T1TYe88xOO15l8k1rzGyzr2WJ0bojn0CqvBHkipWWERRBwSsrDtvN-xikdHRcr0VxL3M7OSm2lmxlxdKuzabqcaxAu6LV9RVOlagXP23gMHSOInUKuZJbqw6Ismi5Av9MGIJdUn3CU-TuZo0F0BX2S7haA7FANhedKLAJw; expires=Sat, 02-Jan-2027 13:20:23 GMT; path=/; domain=.google.com; HttpOnly"

@@ -1,0 +1,524 @@
+{
+  "scan_id": "459e8585-9359-4bd2-a215-c29d4f475695",
+  "website": {
+    "name": "Chorki",
+    "url": "https://www.chorki.com/"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T11:12:23.482951+00:00",
+    "completed_at": "2026-07-03T11:13:15.868679+00:00",
+    "duration": 52.385728,
+    "security_score": 0
+  },
+  "summary": {
+    "total_vulnerabilities": 60,
+    "by_severity": {
+      "critical": 0,
+      "high": 27,
+      "medium": 10,
+      "low": 12,
+      "info": 11
+    },
+    "by_module": {
+      "Port": 4,
+      "RateLimit": 1,
+      "Directory": 28,
+      "Redirect": 1,
+      "DNS": 4,
+      "Header": 11,
+      "Robots": 3,
+      "Cookie": 1,
+      "SSL": 2,
+      "Performance": 1,
+      "Sitemap": 1,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "CORS": 1
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8443 (HTTPS-Alt)",
+      "description": "Port 8443 (HTTPS-Alt) is open",
+      "recommendation": "Close port 8443 if HTTPS-Alt is not needed",
+      "evidence": "Port 8443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8080 (HTTP-Alt)",
+      "description": "Port 8080 (HTTP-Alt) is open",
+      "recommendation": "Close port 8080 if HTTP-Alt is not needed",
+      "evidence": "Port 8080 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /.env",
+      "description": "Path /.env returned HTTP 403",
+      "recommendation": "Restrict access to /.env",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Redirect",
+      "severity": "medium",
+      "title": "Mixed Content Detected",
+      "description": "Page loads resources over HTTP",
+      "recommendation": "Use HTTPS for all resources",
+      "evidence": "HTTP resources loaded on HTTPS page"
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Robots",
+      "severity": "low",
+      "title": "Sensitive Path in robots.txt: /api",
+      "description": "Sensitive path disallowed: /api/*",
+      "recommendation": "This may reveal sensitive directories to attackers",
+      "evidence": "/api/*"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "Cookie",
+      "severity": "low",
+      "title": "No Cookies Set",
+      "description": "No cookies found in response headers",
+      "recommendation": "If using cookies, ensure proper security flags are set",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "low",
+      "title": "SSL Certificate Expiring",
+      "description": "Certificate expires in 69 days",
+      "recommendation": "Plan to renew your SSL certificate",
+      "evidence": "Expires on 2026-09-11 14:18:42"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Technology Information Disclosure",
+      "description": "X-Powered-By reveals: Next.js",
+      "recommendation": "Remove X-Powered-By header",
+      "evidence": "Next.js"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: cloudflare",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "cloudflare"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Referrer-Policy",
+      "description": "Controls how much referrer information is shared",
+      "recommendation": "Implement Referrer-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Prevents MIME type sniffing",
+      "recommendation": "Implement X-Content-Type-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 3.7ms, HTTP: 638.18ms, HTTPS: 608.38ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=3.7ms, TTFB=638.18ms"
+    },
+    {
+      "module": "Sitemap",
+      "severity": "info",
+      "title": "Sitemap Found",
+      "description": "Sitemap at /sitemap.xml contains 755 URLs",
+      "recommendation": "Ensure sitemap is up to date",
+      "evidence": "755 pages indexed"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Sitemaps Found",
+      "description": "Found 1 sitemap(s)",
+      "recommendation": "Review sitemaps for completeness",
+      "evidence": "https://www.chorki.com/sitemap.xml"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Disallowed Paths Found",
+      "description": "Found 2 disallowed paths",
+      "recommendation": "Review disallowed paths for sensitive information",
+      "evidence": "/api/*, /user/*"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "HTTP Methods Detected",
+      "description": "Allowed methods: GET, HEAD",
+      "recommendation": "Review allowed methods for security",
+      "evidence": "GET, HEAD"
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 5 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "Cloudflare, Next.js, WordPress, Joomla, Drupal"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 3 A record(s): 172.67.72.182, 104.26.15.165, 104.26.14.165",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "Modern TLS Version",
+      "description": "Using TLS 1.3 (latest version)",
+      "recommendation": "Excellent! Continue using TLS 1.3",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "X-Frame-Options Properly Configured",
+      "description": "X-Frame-Options set to DENY",
+      "recommendation": "Continue to maintain this header",
+      "evidence": "DENY"
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "CSP Properly Configured",
+      "description": "Content-Security-Policy is implemented without unsafe directives",
+      "recommendation": "Continue to maintain and refine CSP policy",
+      "evidence": "frame-ancestors 'none';"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /dump",
+      "description": "Path /dump returned HTTP 200",
+      "recommendation": "Restrict access to /dump",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /sql",
+      "description": "Path /sql returned HTTP 200",
+      "recommendation": "Restrict access to /sql",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /database",
+      "description": "Path /database returned HTTP 200",
+      "recommendation": "Restrict access to /database",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /db",
+      "description": "Path /db returned HTTP 200",
+      "recommendation": "Restrict access to /db",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /uploads",
+      "description": "Path /uploads returned HTTP 200",
+      "recommendation": "Restrict access to /uploads",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /wp-content",
+      "description": "Path /wp-content returned HTTP 200",
+      "recommendation": "Restrict access to /wp-content",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /console",
+      "description": "Path /console returned HTTP 200",
+      "recommendation": "Restrict access to /console",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /health",
+      "description": "Path /health returned HTTP 200",
+      "recommendation": "Restrict access to /health",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /actuator",
+      "description": "Path /actuator returned HTTP 200",
+      "recommendation": "Restrict access to /actuator",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /server-status",
+      "description": "Path /server-status returned HTTP 200",
+      "recommendation": "Restrict access to /server-status",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returned HTTP 200",
+      "recommendation": "Restrict access to /sitemap.xml",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Restrict access to /robots.txt",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /dev",
+      "description": "Path /dev returned HTTP 200",
+      "recommendation": "Restrict access to /dev",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /staging",
+      "description": "Path /staging returned HTTP 200",
+      "recommendation": "Restrict access to /staging",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /test",
+      "description": "Path /test returned HTTP 200",
+      "recommendation": "Restrict access to /test",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /debug",
+      "description": "Path /debug returned HTTP 200",
+      "recommendation": "Restrict access to /debug",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /docs",
+      "description": "Path /docs returned HTTP 200",
+      "recommendation": "Restrict access to /docs",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /swagger",
+      "description": "Path /swagger returned HTTP 200",
+      "recommendation": "Restrict access to /swagger",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /graphql",
+      "description": "Path /graphql returned HTTP 200",
+      "recommendation": "Restrict access to /graphql",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /api",
+      "description": "Path /api returned HTTP 200",
+      "recommendation": "Restrict access to /api",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /phpmyadmin",
+      "description": "Path /phpmyadmin returned HTTP 200",
+      "recommendation": "Restrict access to /phpmyadmin",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /config",
+      "description": "Path /config returned HTTP 200",
+      "recommendation": "Restrict access to /config",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /backup",
+      "description": "Path /backup returned HTTP 200",
+      "recommendation": "Restrict access to /backup",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /administrator",
+      "description": "Path /administrator returned HTTP 200",
+      "recommendation": "Restrict access to /administrator",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /wp-admin",
+      "description": "Path /wp-admin returned HTTP 200",
+      "recommendation": "Restrict access to /wp-admin",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /login",
+      "description": "Path /login returned HTTP 200",
+      "recommendation": "Restrict access to /login",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Path: /admin",
+      "description": "Path /admin returned HTTP 200",
+      "recommendation": "Restrict access to /admin",
+      "evidence": "HTTP 200"
+    }
+  ],
+  "generated_at": "2026-07-03T17:13:15.878210"
+}

@@ -1,0 +1,372 @@
+{
+  "scan_id": "15fa5bb6-976c-4078-8231-2d0f986ed1df",
+  "website": {
+    "name": "Apple",
+    "url": "https://www.apple.com"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-04T03:14:56.294040+00:00",
+    "completed_at": "2026-07-04T03:16:11.772392+00:00",
+    "duration": 75.478352,
+    "security_score": 70
+  },
+  "summary": {
+    "total_vulnerabilities": 41,
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 12,
+      "low": 15,
+      "info": 13
+    },
+    "by_module": {
+      "Port": 2,
+      "RateLimit": 1,
+      "Directory": 12,
+      "Redirect": 1,
+      "DNS": 4,
+      "Cookie": 3,
+      "Header": 9,
+      "Performance": 1,
+      "Sitemap": 1,
+      "Robots": 2,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "CORS": 1,
+      "SSL": 2
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /health",
+      "description": "Path /health returned HTTP 301",
+      "recommendation": "Review if /health should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returned HTTP 200",
+      "recommendation": "Review if /sitemap.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Review if /robots.txt should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Redirect",
+      "severity": "medium",
+      "title": "Mixed Content Detected",
+      "description": "Page loads resources over HTTP",
+      "recommendation": "Use HTTPS for all resources",
+      "evidence": "HTTP resources loaded on HTTPS page"
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing SameSite Attribute: geo",
+      "description": "The \"geo\" cookie does not specify SameSite attribute",
+      "recommendation": "Set SameSite to Lax or Strict to prevent CSRF attacks",
+      "evidence": "Cookie: geo=BD; path=/; domain=.apple.com"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing HttpOnly Flag: geo",
+      "description": "The \"geo\" cookie does not have the HttpOnly flag",
+      "recommendation": "Set HttpOnly flag to prevent JavaScript access to cookies",
+      "evidence": "Cookie: geo=BD; path=/; domain=.apple.com"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "CSP Contains Unsafe Directives",
+      "description": "CSP uses: unsafe-inline, unsafe-eval",
+      "recommendation": "Remove unsafe-inline and unsafe-eval, use nonces or hashes instead",
+      "evidence": "default-src 'self' blob: data: *.akamaized.net *.apple.com *.apple-mapkit.com *.cdn-apple.com *.organicfruitapps.com; child-src blob: mailto: embed.music.apple.com embed.podcasts.apple.com https://recyclingprogram.apple.com https://smb.apple.com https://nova.apple.com swdlp.apple.com www.apple.com www.instagram.com platform.twitter.com www.youtube-nocookie.com; img-src 'unsafe-inline' blob: data: *.apple.com *.apple-mapkit.com *.cdn-apple.com *.mzstatic.com; script-src 'unsafe-inline' 'unsafe-eval' blob: *.apple.com *.apple-mapkit.com www.instagram.com platform.twitter.com; style-src 'unsafe-inline' *.apple.com"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /server-status",
+      "description": "Path /server-status returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /administrator",
+      "description": "Path /administrator returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /wp-admin",
+      "description": "Path /wp-admin returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /admin",
+      "description": "Path /admin returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /dump",
+      "description": "Path /dump returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.htaccess",
+      "description": "Path /.htaccess returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.env",
+      "description": "Path /.env returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.git",
+      "description": "Path /.git returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted - verify authentication is required",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: Apple",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "Apple"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "HSTS Missing includeSubDomains",
+      "description": "HSTS not applied to subdomains",
+      "recommendation": "Add includeSubDomains to HSTS header",
+      "evidence": "max-age=31536000; includeSubdomains; preload"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 60.08ms, HTTP: 474.6ms, HTTPS: 592.32ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=60.08ms, TTFB=474.6ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "Directory Scan Complete",
+      "description": "Found 0 critical, 0 high, 3 medium, 8 restricted paths",
+      "recommendation": "Review exposed paths and restrict access where needed",
+      "evidence": ""
+    },
+    {
+      "module": "Sitemap",
+      "severity": "info",
+      "title": "Sitemap Found",
+      "description": "Sitemap at /sitemap.xml contains 847 URLs",
+      "recommendation": "Ensure sitemap is up to date",
+      "evidence": "847 pages indexed"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Sitemaps Found",
+      "description": "Found 5 sitemap(s)",
+      "recommendation": "Review sitemaps for completeness",
+      "evidence": "https://www.apple.com/shop/sitemap.xml, https://www.apple.com/autopush/sitemap/sitemap-index.xml, https://www.apple.com/newsroom/sitemap.xml, https://www.apple.com/retail/sitemap/sitemap.xml, https://www.apple.com/today/sitemap-index.xml"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Disallowed Paths Found",
+      "description": "Found 9 disallowed paths",
+      "recommendation": "Review disallowed paths for sensitive information",
+      "evidence": "/*shop/browse/overlay/*, /*shop/iphone/payments/overlay/*, /cn/*/aow/*, /tmall*, /*, /*, /*, /*, /*"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "OPTIONS Method Not Supported",
+      "description": "Server did not return Allow or Public headers",
+      "recommendation": "This is generally safe, but verify manually",
+      "evidence": ""
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "No Technologies Detected",
+      "description": "Could not identify specific technologies",
+      "recommendation": "This may indicate good security practices",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 1 A record(s): 23.41.121.37",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "Modern TLS Version",
+      "description": "Using TLS 1.3 (latest version)",
+      "recommendation": "Excellent! Continue using TLS 1.3",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "SSL Certificate Valid",
+      "description": "Certificate valid for 165 more days",
+      "recommendation": "Continue to monitor certificate expiry",
+      "evidence": "Expires on 2026-12-16 18:31:25"
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "X-Frame-Options Properly Configured",
+      "description": "X-Frame-Options set to SAMEORIGIN",
+      "recommendation": "Continue to maintain this header",
+      "evidence": "SAMEORIGIN"
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "Strong HSTS Configuration",
+      "description": "HSTS enabled with max-age=31536000 seconds",
+      "recommendation": "Continue to maintain strong HSTS policy",
+      "evidence": "max-age=31536000; includeSubdomains; preload"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: geo",
+      "description": "The \"geo\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: geo=BD; path=/; domain=.apple.com"
+    }
+  ],
+  "generated_at": "2026-07-04T09:16:11.779323"
+}

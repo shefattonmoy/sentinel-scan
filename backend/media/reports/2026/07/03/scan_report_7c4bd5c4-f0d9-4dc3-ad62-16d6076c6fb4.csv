@@ -1,0 +1,31 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+CORS,medium,Dangerous CORS Method: DELETE,CORS allows DELETE method from cross-origin,Restrict DELETE method if not needed,"Allow-Methods: GET, PUT, POST, DELETE, HEAD, OPTIONS"
+CORS,medium,Dangerous CORS Method: PUT,CORS allows PUT method from cross-origin,Restrict PUT method if not needed,"Allow-Methods: GET, PUT, POST, DELETE, HEAD, OPTIONS"
+Header,medium,Missing Strict-Transport-Security,Enforces HTTPS connections and prevents SSL stripping,Implement Strict-Transport-Security header with appropriate values,Header not present in response
+Header,medium,Missing Content-Security-Policy,Prevents XSS and data injection attacks by controlling resource loading,Implement Content-Security-Policy header with appropriate values,Header not present in response
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+Header,low,Technology Information Disclosure,X-Powered-By reveals: ASP.NET,Remove X-Powered-By header,ASP.NET
+Header,low,Server Information Disclosure,Server header reveals: Microsoft-IIS/10.0,Remove or obfuscate the Server header,Microsoft-IIS/10.0
+Header,low,Missing Cross-Origin-Resource-Policy,Controls cross-origin resource sharing,Implement Cross-Origin-Resource-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Opener-Policy,Controls cross-origin window interactions,Implement Cross-Origin-Opener-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Header,low,Missing Permissions-Policy,Controls which browser features and APIs can be used,Implement Permissions-Policy header with appropriate values,Header not present in response
+Header,low,Missing X-Content-Type-Options,Prevents MIME type sniffing,Implement X-Content-Type-Options header with appropriate values,Header not present in response
+Header,low,Missing X-Frame-Options,Prevents clickjacking by controlling iframe embedding,Implement X-Frame-Options header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.39ms, HTTP: 299.35ms, HTTPS: 408.39ms",Monitor performance for optimal user experience,"DNS=0.39ms, TTFB=299.35ms"
+Directory,info,No Exposed Directories Found,No common sensitive paths were found accessible,Good security practice - all sensitive paths are properly protected,
+Robots,info,No robots.txt Found,No robots.txt file found at /robots.txt,Add a robots.txt file to guide crawlers,
+HTTPMethods,info,HTTP Methods Detected,"Allowed methods: GET, HEAD, OPTIONS, TRACE",Review allowed methods for security,"GET, HEAD, OPTIONS, TRACE"
+Technology,info,Technologies Detected,Found 2 technologies,Review technologies for security implications,"ASP.NET, Microsoft IIS"
+DNS,info,A Records Found,Found 1 A record(s): 202.53.173.182,Ensure A records point to correct IP addresses,
+SSL,info,TLS 1.2 Detected,Using TLS 1.2 (secure but not latest),Consider upgrading to TLS 1.3 for better performance,
+SSL,info,SSL Certificate Valid,Certificate valid for 170 more days,Continue to monitor certificate expiry,Expires on 2026-12-20 23:59:59
+CORS,high,Permissive CORS Preflight,Server accepts CORS requests from arbitrary origins,Restrict CORS to trusted origins only,Allow-Origin: *
+Cookie,high,Cookie Missing Secure Flag: ASP.NET_SessionId,"The ""ASP.NET_SessionId"" cookie does not have the Secure flag set",Set Secure flag on all cookies to prevent transmission over HTTP,Cookie: ASP.NET_SessionId=ve21cgd0rccevfuc1o4olnih; path=/; HttpOnly; SameSite=Lax
+HTTPMethods,critical,Dangerous Method Enabled: TRACE,TRACE method is allowed. This can be used for cross-site tracing attacks.,Disable TRACE method immediately,TRACE found in Allow header
+CORS,critical,Dangerous CORS Configuration,Access-Control-Allow-Origin: * with credentials enabled,Never use wildcard origin with credentials. Specify exact origins.,"Allow-Origin: *, Allow-Credentials: true"
+Cookie,critical,Sensitive Cookie Missing Protection: ASP.NET_SessionId,"Sensitive cookie ""ASP.NET_SessionId"" lacks proper security flags","Ensure Secure, HttpOnly, and SameSite are set on sensitive cookies",Cookie: ASP.NET_SessionId=ve21cgd0rccevfuc1o4olnih; path=/; HttpOnly; SameSite=Lax

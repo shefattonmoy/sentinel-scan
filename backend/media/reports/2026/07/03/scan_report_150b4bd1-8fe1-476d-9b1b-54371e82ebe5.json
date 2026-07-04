@@ -1,0 +1,274 @@
+{
+  "scan_id": "150b4bd1-8fe1-476d-9b1b-54371e82ebe5",
+  "website": {
+    "name": "BPDB",
+    "url": "https://ims.cegisbd.com/bpdb"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T12:21:54.892847+00:00",
+    "completed_at": "2026-07-03T12:22:27.107980+00:00",
+    "duration": 32.215133,
+    "security_score": 33
+  },
+  "summary": {
+    "total_vulnerabilities": 29,
+    "by_severity": {
+      "critical": 1,
+      "high": 2,
+      "medium": 7,
+      "low": 10,
+      "info": 9
+    },
+    "by_module": {
+      "Port": 2,
+      "RateLimit": 1,
+      "DNS": 4,
+      "Header": 11,
+      "Performance": 1,
+      "Directory": 1,
+      "Robots": 1,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "CORS": 1,
+      "SSL": 2,
+      "Cookie": 3
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Content-Security-Policy",
+      "description": "Prevents XSS and data injection attacks by controlling resource loading",
+      "recommendation": "Implement Content-Security-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Technology Information Disclosure",
+      "description": "X-Powered-By reveals: ASP.NET",
+      "recommendation": "Remove X-Powered-By header",
+      "evidence": "ASP.NET"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: Microsoft-IIS/10.0",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "Microsoft-IIS/10.0"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Referrer-Policy",
+      "description": "Controls how much referrer information is shared",
+      "recommendation": "Implement Referrer-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Prevents MIME type sniffing",
+      "recommendation": "Implement X-Content-Type-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Frame-Options",
+      "description": "Prevents clickjacking by controlling iframe embedding",
+      "recommendation": "Implement X-Frame-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.39ms, HTTP: 382.47ms, HTTPS: 318.79ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.39ms, TTFB=382.47ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "No Exposed Directories Found",
+      "description": "No common sensitive paths were found accessible",
+      "recommendation": "Good security practice - all sensitive paths are properly protected",
+      "evidence": ""
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "No robots.txt Found",
+      "description": "No robots.txt file found at /robots.txt",
+      "recommendation": "Add a robots.txt file to guide crawlers",
+      "evidence": ""
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "OPTIONS Method Not Supported",
+      "description": "Server did not return Allow or Public headers",
+      "recommendation": "This is generally safe, but verify manually",
+      "evidence": ""
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 5 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "ASP.NET, Bootstrap, Microsoft IIS, jQuery, Font Awesome"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 1 A record(s): 202.53.173.185",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "TLS 1.2 Detected",
+      "description": "Using TLS 1.2 (secure but not latest)",
+      "recommendation": "Consider upgrading to TLS 1.3 for better performance",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "SSL Certificate Valid",
+      "description": "Certificate valid for 170 more days",
+      "recommendation": "Continue to monitor certificate expiry",
+      "evidence": "Expires on 2026-12-20 23:59:59"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: .AspNetCore.Session",
+      "description": "The \".AspNetCore.Session\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: .AspNetCore.Session=CfDJ8IMmJPXdUr9Ck7NVTeveC6aTi5dZdbWSzd1pOoBPfr0ZYg630ILru%2BtkGey%2FkMpO7rEkhxrxx3Syq8k4QoGfEykV8tFiJqNlpbBd5R0z%2FhafNB%2BQ96s0yo0YaBnNTp%2FtMGVoLjRhGG9E75PaWvZbGwGYMZI8yQ7nfA8rwp4xIl0m; path=/; samesite=lax; httponly"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: .AspNetCore.Mvc.CookieTempDataProvider",
+      "description": "The \".AspNetCore.Mvc.CookieTempDataProvider\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: .AspNetCore.Mvc.CookieTempDataProvider=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly"
+    },
+    {
+      "module": "Cookie",
+      "severity": "critical",
+      "title": "Sensitive Cookie Missing Protection: .AspNetCore.Session",
+      "description": "Sensitive cookie \".AspNetCore.Session\" lacks proper security flags",
+      "recommendation": "Ensure Secure, HttpOnly, and SameSite are set on sensitive cookies",
+      "evidence": "Cookie: .AspNetCore.Session=CfDJ8IMmJPXdUr9Ck7NVTeveC6aTi5dZdbWSzd1pOoBPfr0ZYg630ILru%2BtkGey%2FkMpO7rEkhxrxx3Syq8k4QoGfEykV8tFiJqNlpbBd5R0z%2FhafNB%2BQ96s0yo0YaBnNTp%2FtMGVoLjRhGG9E75PaWvZbGwGYMZI8yQ7nfA8rwp4xIl0m; path=/; samesite=lax; httponly"
+    }
+  ],
+  "generated_at": "2026-07-03T18:22:27.114436"
+}

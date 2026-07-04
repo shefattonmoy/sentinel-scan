@@ -1,0 +1,529 @@
+{
+  "scan_id": "3780b705-4aad-4db9-8969-f3d9801ca926",
+  "website": {
+    "name": "SecurityHeaders",
+    "url": "https://securityheaders.com"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T11:35:06.256734+00:00",
+    "completed_at": "2026-07-03T11:35:46.497945+00:00",
+    "duration": 40.241211,
+    "security_score": 40
+  },
+  "summary": {
+    "total_vulnerabilities": 61,
+    "by_severity": {
+      "critical": 1,
+      "high": 1,
+      "medium": 8,
+      "low": 37,
+      "info": 14
+    },
+    "by_module": {
+      "Port": 4,
+      "RateLimit": 1,
+      "Directory": 37,
+      "Header": 4,
+      "Cookie": 1,
+      "SSL": 2,
+      "Performance": 1,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "DNS": 8,
+      "CORS": 1
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8443 (HTTPS-Alt)",
+      "description": "Port 8443 (HTTPS-Alt) is open",
+      "recommendation": "Close port 8443 if HTTPS-Alt is not needed",
+      "evidence": "Port 8443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8080 (HTTP-Alt)",
+      "description": "Port 8080 (HTTP-Alt) is open",
+      "recommendation": "Close port 8080 if HTTP-Alt is not needed",
+      "evidence": "Port 8080 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Review if /robots.txt should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "CSP Contains Unsafe Directives",
+      "description": "CSP uses: unsafe-inline, unsafe-eval",
+      "recommendation": "Remove unsafe-inline and unsafe-eval, use nonces or hashes instead",
+      "evidence": "default-src 'none'; script-src 'nonce-BA4VmkL4dg3jx3GumNRElF' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /crossdomain.xml",
+      "description": "Path /crossdomain.xml returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /health",
+      "description": "Path /health returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /crossdomain.xml",
+      "description": "Path /crossdomain.xml returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /uploads",
+      "description": "Path /uploads returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /wp-content",
+      "description": "Path /wp-content returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /dev",
+      "description": "Path /dev returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /staging",
+      "description": "Path /staging returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /test",
+      "description": "Path /test returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /debug",
+      "description": "Path /debug returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /docs",
+      "description": "Path /docs returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /swagger",
+      "description": "Path /swagger returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /graphql",
+      "description": "Path /graphql returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /api",
+      "description": "Path /api returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.DS_Store",
+      "description": "Path /.DS_Store returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /server-status",
+      "description": "Path /server-status returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /actuator",
+      "description": "Path /actuator returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /console",
+      "description": "Path /console returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /login",
+      "description": "Path /login returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /administrator",
+      "description": "Path /administrator returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /wp-admin",
+      "description": "Path /wp-admin returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /admin",
+      "description": "Path /admin returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /phpmyadmin",
+      "description": "Path /phpmyadmin returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /phpinfo.php",
+      "description": "Path /phpinfo.php returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /db",
+      "description": "Path /db returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /database",
+      "description": "Path /database returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /sql",
+      "description": "Path /sql returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /dump",
+      "description": "Path /dump returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /config",
+      "description": "Path /config returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /backup",
+      "description": "Path /backup returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.htaccess",
+      "description": "Path /.htaccess returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.svn",
+      "description": "Path /.svn returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.env",
+      "description": "Path /.env returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.git",
+      "description": "Path /.git returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Cookie",
+      "severity": "low",
+      "title": "No Cookies Set",
+      "description": "No cookies found in response headers",
+      "recommendation": "If using cookies, ensure proper security flags are set",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "low",
+      "title": "SSL Certificate Expiring",
+      "description": "Certificate expires in 72 days",
+      "recommendation": "Plan to renew your SSL certificate",
+      "evidence": "Expires on 2026-09-13 18:56:05"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: cloudflare",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "cloudflare"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.42ms, HTTP: 503.86ms, HTTPS: 502.71ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.42ms, TTFB=503.86ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "Directory Scan Complete",
+      "description": "Found 0 critical, 1 high, 1 medium, 34 restricted paths",
+      "recommendation": "Review exposed paths and restrict access where needed",
+      "evidence": ""
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "OPTIONS Method Not Supported",
+      "description": "Server did not return Allow or Public headers",
+      "recommendation": "This is generally safe, but verify manually",
+      "evidence": ""
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 1 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "Cloudflare"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "Nameservers Found",
+      "description": "2 nameservers configured: karl.ns.cloudflare.com., adrian.ns.cloudflare.com.",
+      "recommendation": "Ensure nameservers are properly configured",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "DMARC Record Found",
+      "description": "DMARC record: v=DMARC1; p=quarantine; rua=mailto:scotthelme-d@dmarc.report-uri.com; ruf=mailto:scotthelme-d@dmarc.report-uri.com; aspf=r; adkim=r",
+      "recommendation": "Review DMARC policy",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "DMARC Policy: Quarantine",
+      "description": "DMARC configured with quarantine policy",
+      "recommendation": "Consider upgrading to reject policy",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "DKIM Record Found",
+      "description": "DKIM record found for selector: google",
+      "recommendation": "Maintain DKIM configuration",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "SPF Record Found (SoftFail)",
+      "description": "SPF record uses ~all (softfail): v=spf1 include:spf.messagingengine.com include:_spf.google.com ~all",
+      "recommendation": "Consider using -all (hardfail) for stronger protection",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "MX Records Found",
+      "description": "Found MX records: 1 aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 5 alt2.aspmx.l.google.com., 10 alt3.aspmx.l.google.com., 10 alt4.aspmx.l.google.com.",
+      "recommendation": "Ensure MX records point to correct mail servers",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 2 A record(s): 104.18.24.239, 104.18.25.239",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "Modern TLS Version",
+      "description": "Using TLS 1.3 (latest version)",
+      "recommendation": "Excellent! Continue using TLS 1.3",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "X-Frame-Options Properly Configured",
+      "description": "X-Frame-Options set to SAMEORIGIN",
+      "recommendation": "Continue to maintain this header",
+      "evidence": "SAMEORIGIN"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /.well-known/security.txt",
+      "description": "Administrative path /.well-known/security.txt is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /.well-known/security.txt",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "DNS",
+      "severity": "critical",
+      "title": "Sensitive Information in TXT Record",
+      "description": "TXT record may contain sensitive data: key",
+      "recommendation": "Remove sensitive information from DNS TXT records",
+      "evidence": "keybase-site-verification=A02HdX9eUIIgkej7_ytW-tyWDQSKJil2mlg2OlawkEA"
+    }
+  ],
+  "generated_at": "2026-07-03T17:35:46.508988"
+}

@@ -1,0 +1,30 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+Header,medium,Missing Strict-Transport-Security,Enforces HTTPS connections and prevents SSL stripping,Implement Strict-Transport-Security header with appropriate values,Header not present in response
+Header,medium,Missing Content-Security-Policy,Prevents XSS and data injection attacks by controlling resource loading,Implement Content-Security-Policy header with appropriate values,Header not present in response
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+Header,low,Technology Information Disclosure,X-Powered-By reveals: ASP.NET,Remove X-Powered-By header,ASP.NET
+Header,low,Server Information Disclosure,Server header reveals: Microsoft-IIS/10.0,Remove or obfuscate the Server header,Microsoft-IIS/10.0
+Header,low,Missing Cross-Origin-Resource-Policy,Controls cross-origin resource sharing,Implement Cross-Origin-Resource-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Opener-Policy,Controls cross-origin window interactions,Implement Cross-Origin-Opener-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Header,low,Missing Permissions-Policy,Controls which browser features and APIs can be used,Implement Permissions-Policy header with appropriate values,Header not present in response
+Header,low,Missing Referrer-Policy,Controls how much referrer information is shared,Implement Referrer-Policy header with appropriate values,Header not present in response
+Header,low,Missing X-Content-Type-Options,Prevents MIME type sniffing,Implement X-Content-Type-Options header with appropriate values,Header not present in response
+Header,low,Missing X-Frame-Options,Prevents clickjacking by controlling iframe embedding,Implement X-Frame-Options header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.36ms, HTTP: 289.41ms, HTTPS: 298.78ms",Monitor performance for optimal user experience,"DNS=0.36ms, TTFB=289.41ms"
+Directory,info,No Exposed Directories Found,No common sensitive paths were found accessible,Good security practice - all sensitive paths are properly protected,
+Robots,info,No robots.txt Found,No robots.txt file found at /robots.txt,Add a robots.txt file to guide crawlers,
+HTTPMethods,info,OPTIONS Method Not Supported,Server did not return Allow or Public headers,"This is generally safe, but verify manually",
+Technology,info,Technologies Detected,Found 5 technologies,Review technologies for security implications,"Microsoft IIS, Bootstrap, ASP.NET, Font Awesome, jQuery"
+DNS,info,A Records Found,Found 1 A record(s): 202.53.173.185,Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,TLS 1.2 Detected,Using TLS 1.2 (secure but not latest),Consider upgrading to TLS 1.3 for better performance,
+SSL,info,SSL Certificate Valid,Certificate valid for 170 more days,Continue to monitor certificate expiry,Expires on 2026-12-20 23:59:59
+Cookie,high,Cookie Missing Secure Flag: .AspNetCore.Session,"The "".AspNetCore.Session"" cookie does not have the Secure flag set",Set Secure flag on all cookies to prevent transmission over HTTP,Cookie: .AspNetCore.Session=CfDJ8IMmJPXdUr9Ck7NVTeveC6ZjfP7G7zWcOHA1nRZ%2FI91DIPw%2Bci0tWz36Q7ouh64YiGV3LBqTyCcJP%2FFfQPbuwKCS3g14RTJQ8gMHLZMvLPfVfUPrzEqKVDl%2Ffp4sKxM7UHZGp9N59%2BGIygAGjaq2tRfyRxkPO0Rl4rqcZWB8iWPD; path=/; samesite=lax; httponly
+Cookie,high,Cookie Missing Secure Flag: .AspNetCore.Mvc.CookieTempDataProvider,"The "".AspNetCore.Mvc.CookieTempDataProvider"" cookie does not have the Secure flag set",Set Secure flag on all cookies to prevent transmission over HTTP,"Cookie: .AspNetCore.Mvc.CookieTempDataProvider=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly"
+Cookie,critical,Sensitive Cookie Missing Protection: .AspNetCore.Session,"Sensitive cookie "".AspNetCore.Session"" lacks proper security flags","Ensure Secure, HttpOnly, and SameSite are set on sensitive cookies",Cookie: .AspNetCore.Session=CfDJ8IMmJPXdUr9Ck7NVTeveC6ZjfP7G7zWcOHA1nRZ%2FI91DIPw%2Bci0tWz36Q7ouh64YiGV3LBqTyCcJP%2FFfQPbuwKCS3g14RTJQ8gMHLZMvLPfVfUPrzEqKVDl%2Ffp4sKxM7UHZGp9N59%2BGIygAGjaq2tRfyRxkPO0Rl4rqcZWB8iWPD; path=/; samesite=lax; httponly

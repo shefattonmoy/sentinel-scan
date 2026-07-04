@@ -1,0 +1,49 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+Directory,medium,Exposed Path: /health,Path /health returned HTTP 200,Review if /health should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /crossdomain.xml,Path /crossdomain.xml returned HTTP 200,Review if /crossdomain.xml should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /sitemap.xml,Path /sitemap.xml returned HTTP 200,Review if /sitemap.xml should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /robots.txt,Path /robots.txt returned HTTP 200,Review if /robots.txt should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /uploads,Path /uploads returned HTTP 200,Review if /uploads should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /wp-content,Path /wp-content returned HTTP 200,Review if /wp-content should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /dev,Path /dev returned HTTP 200,Review if /dev should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /staging,Path /staging returned HTTP 200,Review if /staging should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /test,Path /test returned HTTP 200,Review if /test should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /debug,Path /debug returned HTTP 200,Review if /debug should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /docs,Path /docs returned HTTP 200,Review if /docs should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /swagger,Path /swagger returned HTTP 200,Review if /swagger should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /graphql,Path /graphql returned HTTP 200,Review if /graphql should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /api,Path /api returned HTTP 200,Review if /api should be publicly accessible,HTTP 200
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+Header,medium,Missing Strict-Transport-Security,Enforces HTTPS connections and prevents SSL stripping,Implement Strict-Transport-Security header with appropriate values,Header not present in response
+Header,medium,Missing Content-Security-Policy,Prevents XSS and data injection attacks by controlling resource loading,Implement Content-Security-Policy header with appropriate values,Header not present in response
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+Cookie,low,No Cookies Set,No cookies found in response headers,"If using cookies, ensure proper security flags are set",
+Header,low,Technology Information Disclosure,X-Powered-By reveals: ASP.NET,Remove X-Powered-By header,ASP.NET
+Header,low,Server Information Disclosure,Server header reveals: Microsoft-IIS/10.0,Remove or obfuscate the Server header,Microsoft-IIS/10.0
+Header,low,Missing Cross-Origin-Resource-Policy,Controls cross-origin resource sharing,Implement Cross-Origin-Resource-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Opener-Policy,Controls cross-origin window interactions,Implement Cross-Origin-Opener-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Header,low,Missing Permissions-Policy,Controls which browser features and APIs can be used,Implement Permissions-Policy header with appropriate values,Header not present in response
+Header,low,Missing Referrer-Policy,Controls how much referrer information is shared,Implement Referrer-Policy header with appropriate values,Header not present in response
+Header,low,Missing X-Content-Type-Options,Prevents MIME type sniffing,Implement X-Content-Type-Options header with appropriate values,Header not present in response
+Header,low,Missing X-Frame-Options,Prevents clickjacking by controlling iframe embedding,Implement X-Frame-Options header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.36ms, HTTP: 381.96ms, HTTPS: 640.65ms",Monitor performance for optimal user experience,"DNS=0.36ms, TTFB=381.96ms"
+Directory,info,Directory Scan Complete,"Found 0 critical, 7 high, 14 medium, 0 restricted paths",Review exposed paths and restrict access where needed,
+HTTPMethods,info,HTTP Methods Detected,"Allowed methods: OPTIONS, TRACE, GET, HEAD, POST",Review allowed methods for security,"OPTIONS, TRACE, GET, HEAD, POST"
+Technology,info,Technologies Detected,Found 2 technologies,Review technologies for security implications,"ASP.NET, Microsoft IIS"
+DNS,info,A Records Found,Found 1 A record(s): 202.53.173.185,Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,TLS 1.2 Detected,Using TLS 1.2 (secure but not latest),Consider upgrading to TLS 1.3 for better performance,
+SSL,info,SSL Certificate Valid,Certificate valid for 170 more days,Continue to monitor certificate expiry,Expires on 2026-12-20 23:59:59
+Directory,high,Exposed Admin Path: /server-status,Administrative path /server-status is accessible (HTTP 200),Restrict access to /server-status,HTTP 200
+Directory,high,Exposed Admin Path: /actuator,Administrative path /actuator is accessible (HTTP 200),Restrict access to /actuator,HTTP 200
+Directory,high,Exposed Admin Path: /console,Administrative path /console is accessible (HTTP 200),Restrict access to /console,HTTP 200
+Directory,high,Exposed Admin Path: /login,Administrative path /login is accessible (HTTP 200),Restrict access to /login,HTTP 200
+Directory,high,Exposed Admin Path: /administrator,Administrative path /administrator is accessible (HTTP 200),Restrict access to /administrator,HTTP 200
+Directory,high,Exposed Admin Path: /wp-admin,Administrative path /wp-admin is accessible (HTTP 200),Restrict access to /wp-admin,HTTP 200
+Directory,high,Exposed Admin Path: /admin,Administrative path /admin is accessible (HTTP 200),Restrict access to /admin,HTTP 200
+HTTPMethods,critical,Dangerous Method Enabled: TRACE,TRACE method is allowed. This can be used for cross-site tracing attacks.,Disable TRACE method immediately,TRACE found in Allow header

@@ -1,0 +1,556 @@
+{
+  "scan_id": "c1f06118-df4e-4633-9e42-ec5622781089",
+  "website": {
+    "name": "CloudFlare",
+    "url": "https://www.cloudflare.com"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T11:36:38.973992+00:00",
+    "completed_at": "2026-07-03T11:37:49.872375+00:00",
+    "duration": 70.898383,
+    "security_score": 0
+  },
+  "summary": {
+    "total_vulnerabilities": 64,
+    "by_severity": {
+      "critical": 7,
+      "high": 10,
+      "medium": 25,
+      "low": 10,
+      "info": 12
+    },
+    "by_module": {
+      "Port": 4,
+      "RateLimit": 1,
+      "Directory": 35,
+      "Redirect": 1,
+      "DNS": 6,
+      "Cookie": 4,
+      "Header": 5,
+      "SSL": 2,
+      "Performance": 1,
+      "Sitemap": 1,
+      "Robots": 1,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "CORS": 1
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8443 (HTTPS-Alt)",
+      "description": "Port 8443 (HTTPS-Alt) is open",
+      "recommendation": "Close port 8443 if HTTPS-Alt is not needed",
+      "evidence": "Port 8443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 8080 (HTTP-Alt)",
+      "description": "Port 8080 (HTTP-Alt) is open",
+      "recommendation": "Close port 8080 if HTTP-Alt is not needed",
+      "evidence": "Port 8080 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /health",
+      "description": "Path /health returned HTTP 301",
+      "recommendation": "Review if /health should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returned HTTP 200",
+      "recommendation": "Review if /sitemap.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Review if /robots.txt should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /uploads",
+      "description": "Path /uploads returned HTTP 301",
+      "recommendation": "Review if /uploads should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /wp-content",
+      "description": "Path /wp-content returned HTTP 301",
+      "recommendation": "Review if /wp-content should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /dev",
+      "description": "Path /dev returned HTTP 301",
+      "recommendation": "Review if /dev should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /staging",
+      "description": "Path /staging returned HTTP 301",
+      "recommendation": "Review if /staging should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /test",
+      "description": "Path /test returned HTTP 301",
+      "recommendation": "Review if /test should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /debug",
+      "description": "Path /debug returned HTTP 301",
+      "recommendation": "Review if /debug should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /docs",
+      "description": "Path /docs returned HTTP 301",
+      "recommendation": "Review if /docs should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /swagger",
+      "description": "Path /swagger returned HTTP 301",
+      "recommendation": "Review if /swagger should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /graphql",
+      "description": "Path /graphql returned HTTP 301",
+      "recommendation": "Review if /graphql should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /api",
+      "description": "Path /api returned HTTP 301",
+      "recommendation": "Review if /api should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Redirect",
+      "severity": "medium",
+      "title": "Mixed Content Detected",
+      "description": "Page loads resources over HTTP",
+      "recommendation": "Use HTTPS for all resources",
+      "evidence": "HTTP resources loaded on HTTPS page"
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing HttpOnly Flag: kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity",
+      "description": "The \"kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity\" cookie does not have the HttpOnly flag",
+      "recommendation": "Set HttpOnly flag to prevent JavaScript access to cookies",
+      "evidence": "Cookie: kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity=CiYyNDA3MDM5OTE2Nzg0MjYyMTc2Mjc0MTIzNjMwMzExNTA5NDA1M1IOCMGIkb7yMyoDVkE2MALwAcGIkb7yMw==; Domain=.cloudflare.com; Expires=Mon, 02 Aug 2027 11:36:41 GMT; Path=/; Secure; SameSite=Lax"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing SameSite Attribute: _ga",
+      "description": "The \"_ga\" cookie does not specify SameSite attribute",
+      "recommendation": "Set SameSite to Lax or Strict to prevent CSRF attacks",
+      "evidence": "Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing HttpOnly Flag: _ga",
+      "description": "The \"_ga\" cookie does not have the HttpOnly flag",
+      "recommendation": "Set HttpOnly flag to prevent JavaScript access to cookies",
+      "evidence": "Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "CSP Contains Unsafe Directives",
+      "description": "CSP uses: unsafe-inline, unsafe-eval",
+      "recommendation": "Remove unsafe-inline and unsafe-eval, use nonces or hashes instead",
+      "evidence": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com wss://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https:; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.DS_Store",
+      "description": "Path /.DS_Store returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /phpinfo.php",
+      "description": "Path /phpinfo.php returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.htaccess",
+      "description": "Path /.htaccess returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.svn",
+      "description": "Path /.svn returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.env",
+      "description": "Path /.env returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "Directory",
+      "severity": "low",
+      "title": "Restricted Path: /.git",
+      "description": "Path /.git returns HTTP 403 (Forbidden)",
+      "recommendation": "Access is restricted, verify it requires authentication",
+      "evidence": "HTTP 403"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "low",
+      "title": "SSL Certificate Expiring",
+      "description": "Certificate expires in 33 days",
+      "recommendation": "Plan to renew your SSL certificate",
+      "evidence": "Expires on 2026-08-05 17:54:15"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: cloudflare",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "cloudflare"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.41ms, HTTP: 1072.82ms, HTTPS: 4262.76ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.41ms, TTFB=1072.82ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "Directory Scan Complete",
+      "description": "Found 7 critical, 8 high, 13 medium, 6 restricted paths",
+      "recommendation": "Review exposed paths and restrict access where needed",
+      "evidence": ""
+    },
+    {
+      "module": "Sitemap",
+      "severity": "info",
+      "title": "Sitemap Found",
+      "description": "Sitemap at /sitemap.xml contains 363 URLs",
+      "recommendation": "Ensure sitemap is up to date",
+      "evidence": "363 pages indexed"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Sitemaps Found",
+      "description": "Found 1 sitemap(s)",
+      "recommendation": "Review sitemaps for completeness",
+      "evidence": "https://www.cloudflare.com/sitemap.xml"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "OPTIONS Method Not Supported",
+      "description": "Server did not return Allow or Public headers",
+      "recommendation": "This is generally safe, but verify manually",
+      "evidence": ""
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 3 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "Google Analytics, Astro v6.3.7, Cloudflare"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "Nameservers Found",
+      "description": "2 nameservers configured: vin.ns.cloudflare.com., jule.ns.cloudflare.com.",
+      "recommendation": "Ensure nameservers are properly configured",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 2 A record(s): 104.16.123.96, 104.16.124.96",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "Modern TLS Version",
+      "description": "Using TLS 1.3 (latest version)",
+      "recommendation": "Excellent! Continue using TLS 1.3",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "X-Frame-Options Properly Configured",
+      "description": "X-Frame-Options set to SAMEORIGIN",
+      "recommendation": "Continue to maintain this header",
+      "evidence": "SAMEORIGIN"
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "Strong HSTS Configuration",
+      "description": "HSTS enabled with max-age=31536000 seconds",
+      "recommendation": "Continue to maintain strong HSTS policy",
+      "evidence": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /.well-known/security.txt",
+      "description": "Administrative path /.well-known/security.txt is accessible (HTTP 200)",
+      "recommendation": "Restrict access to /.well-known/security.txt",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /server-status",
+      "description": "Administrative path /server-status is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /server-status",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /actuator",
+      "description": "Administrative path /actuator is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /actuator",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /console",
+      "description": "Administrative path /console is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /console",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /login",
+      "description": "Administrative path /login is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /login",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /administrator",
+      "description": "Administrative path /administrator is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /administrator",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /wp-admin",
+      "description": "Administrative path /wp-admin is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /wp-admin",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "high",
+      "title": "Exposed Admin Path: /admin",
+      "description": "Administrative path /admin is accessible (HTTP 301)",
+      "recommendation": "Restrict access to /admin",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "DNS",
+      "severity": "high",
+      "title": "Missing SPF Record",
+      "description": "No SPF record found",
+      "recommendation": "Configure SPF record to prevent email spoofing",
+      "evidence": "No SPF record in TXT records"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: _ga",
+      "description": "The \"_ga\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /phpmyadmin",
+      "description": "Sensitive path /phpmyadmin is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /phpmyadmin",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /db",
+      "description": "Sensitive path /db is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /db",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /database",
+      "description": "Sensitive path /database is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /database",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /sql",
+      "description": "Sensitive path /sql is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /sql",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /dump",
+      "description": "Sensitive path /dump is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /dump",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /config",
+      "description": "Sensitive path /config is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /config",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "critical",
+      "title": "Exposed Sensitive Path: /backup",
+      "description": "Sensitive path /backup is publicly accessible (HTTP 301)",
+      "recommendation": "Immediately restrict access to /backup",
+      "evidence": "HTTP 301"
+    }
+  ],
+  "generated_at": "2026-07-03T17:37:49.881217"
+}

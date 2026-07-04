@@ -1,0 +1,36 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+Directory,medium,Exposed Path: /health,Path /health returned HTTP 301,Review if /health should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /sitemap.xml,Path /sitemap.xml returned HTTP 301,Review if /sitemap.xml should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /robots.txt,Path /robots.txt returned HTTP 200,Review if /robots.txt should be publicly accessible,HTTP 200
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+Header,medium,Missing Content-Security-Policy,Prevents XSS and data injection attacks by controlling resource loading,Implement Content-Security-Policy header with appropriate values,Header not present in response
+Directory,low,Restricted Path: /crossdomain.xml,Path /crossdomain.xml returns HTTP 403 (Forbidden),Access is restricted - verify authentication is required,HTTP 403
+Directory,low,Restricted Path: /api,Path /api returns HTTP 403 (Forbidden),Access is restricted - verify authentication is required,HTTP 403
+Directory,low,Restricted Path: /phpinfo.php,Path /phpinfo.php returns HTTP 403 (Forbidden),Access is restricted - verify authentication is required,HTTP 403
+Directory,low,Restricted Path: /.htaccess,Path /.htaccess returns HTTP 403 (Forbidden),Access is restricted - verify authentication is required,HTTP 403
+Directory,low,Restricted Path: /.env,Path /.env returns HTTP 403 (Forbidden),Access is restricted - verify authentication is required,HTTP 403
+Robots,low,Sensitive Path in robots.txt: /api,Sensitive path disallowed: */mediaapi/,This may reveal sensitive directories to attackers,*/mediaapi/
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+Cookie,low,No Cookies Set,No cookies found in response headers,"If using cookies, ensure proper security flags are set",
+Header,low,Missing Cross-Origin-Resource-Policy,Controls cross-origin resource sharing,Implement Cross-Origin-Resource-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Opener-Policy,Controls cross-origin window interactions,Implement Cross-Origin-Opener-Policy header with appropriate values,Header not present in response
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Header,low,Missing Permissions-Policy,Controls which browser features and APIs can be used,Implement Permissions-Policy header with appropriate values,Header not present in response
+Header,low,Missing Referrer-Policy,Controls how much referrer information is shared,Implement Referrer-Policy header with appropriate values,Header not present in response
+Header,low,Missing X-Content-Type-Options,Prevents MIME type sniffing,Implement X-Content-Type-Options header with appropriate values,Header not present in response
+Header,low,Missing X-Frame-Options,Prevents clickjacking by controlling iframe embedding,Implement X-Frame-Options header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.46ms, HTTP: 772.07ms, HTTPS: 784.5ms",Monitor performance for optimal user experience,"DNS=0.46ms, TTFB=772.07ms"
+Directory,info,Directory Scan Complete,"Found 0 critical, 0 high, 3 medium, 5 restricted paths",Review exposed paths and restrict access where needed,
+Robots,info,Sitemaps Found,Found 22 sitemap(s),Review sitemaps for completeness,"https://www.microsoft.com/store/sitemap-index.xml, https://www.microsoft.com/en-us/surface/surface.index.xml, https://www.microsoft.com/en-us/windows/windows-index.xml, https://www.microsoft.com/sitemaps/ai/sitemapindex.xml, https://www.microsoft.com/sitemaps/dynamics-365/sitemapindex.xml"
+Robots,info,Disallowed Paths Found,Found 134 disallowed paths,Review disallowed paths for sensitive information,"/*/store/locations/store-locations-sitemap.xml, /en-us/windows/si/matrix.html, /en-us/windows/si/matrix.html, /*/security/search-results.aspx?, /*/music/*/search/, /*/store/buynow?, /*/store/cart, /store/buy/cartcount, /*/search/, /*/music/*/search/"
+HTTPMethods,info,OPTIONS Method Not Supported,Server did not return Allow or Public headers,"This is generally safe, but verify manually",
+Technology,info,No Technologies Detected,Could not identify specific technologies,This may indicate good security practices,
+DNS,info,A Records Found,Found 1 A record(s): 184.28.110.44,Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,Modern TLS Version,Using TLS 1.3 (latest version),Excellent! Continue using TLS 1.3,
+SSL,info,SSL Certificate Valid,Certificate valid for 198 more days,Continue to monitor certificate expiry,Expires on 2027-01-17 19:55:21
+Header,info,Strong HSTS Configuration,HSTS enabled with max-age=31536000 seconds,Continue to maintain strong HSTS policy,max-age=31536000; includeSubDomains

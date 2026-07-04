@@ -1,0 +1,372 @@
+{
+  "scan_id": "716e90ae-c817-4132-9081-719c0a01ce5d",
+  "website": {
+    "name": "Google",
+    "url": "https://www.google.com"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T13:20:19.091191+00:00",
+    "completed_at": "2026-07-03T13:21:09.184124+00:00",
+    "duration": 50.092933,
+    "security_score": 70
+  },
+  "summary": {
+    "total_vulnerabilities": 41,
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 17,
+      "low": 12,
+      "info": 11
+    },
+    "by_module": {
+      "Port": 2,
+      "RateLimit": 1,
+      "Directory": 6,
+      "Sitemap": 2,
+      "Redirect": 1,
+      "DNS": 4,
+      "Cookie": 4,
+      "Header": 10,
+      "Robots": 5,
+      "SSL": 2,
+      "Performance": 1,
+      "HTTPMethods": 1,
+      "Technology": 1,
+      "CORS": 1
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 80 (HTTP)",
+      "description": "Port 80 (HTTP) is open",
+      "recommendation": "Close port 80 if HTTP is not needed",
+      "evidence": "Port 80 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /health",
+      "description": "Path /health returned HTTP 301",
+      "recommendation": "Review if /health should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /crossdomain.xml",
+      "description": "Path /crossdomain.xml returned HTTP 200",
+      "recommendation": "Review if /crossdomain.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /sitemap.xml",
+      "description": "Path /sitemap.xml returned HTTP 200",
+      "recommendation": "Review if /sitemap.xml should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /robots.txt",
+      "description": "Path /robots.txt returned HTTP 200",
+      "recommendation": "Review if /robots.txt should be publicly accessible",
+      "evidence": "HTTP 200"
+    },
+    {
+      "module": "Directory",
+      "severity": "medium",
+      "title": "Exposed Path: /docs",
+      "description": "Path /docs returned HTTP 301",
+      "recommendation": "Review if /docs should be publicly accessible",
+      "evidence": "HTTP 301"
+    },
+    {
+      "module": "Sitemap",
+      "severity": "medium",
+      "title": "Broken Links in Sitemap",
+      "description": "2 out of 10 sampled URLs returned errors",
+      "recommendation": "Fix broken links in sitemap",
+      "evidence": ""
+    },
+    {
+      "module": "Redirect",
+      "severity": "medium",
+      "title": "Mixed Content Detected",
+      "description": "Page loads resources over HTTP",
+      "recommendation": "Use HTTPS for all resources",
+      "evidence": "HTTP resources loaded on HTTPS page"
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing SameSite Attribute: __Secure-BUCKET",
+      "description": "The \"__Secure-BUCKET\" cookie does not specify SameSite attribute",
+      "recommendation": "Set SameSite to Lax or Strict to prevent CSRF attacks",
+      "evidence": "Cookie: __Secure-BUCKET=CLcD; expires=Wed, 30-Dec-2026 13:20:23 GMT; path=/; domain=.google.com; Secure; HttpOnly"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing SameSite Attribute: NID",
+      "description": "The \"NID\" cookie does not specify SameSite attribute",
+      "recommendation": "Set SameSite to Lax or Strict to prevent CSRF attacks",
+      "evidence": "Cookie: NID=532=YtD4CgSX1fONuixI3fBns3dlpJ8-FdmpsybKW75ydM51nJ4W4T1TYe88xOO15l8k1rzGyzr2WJ0bojn0CqvBHkipWWERRBwSsrDtvN-xikdHRcr0VxL3M7OSm2lmxlxdKuzabqcaxAu6LV9RVOlagXP23gMHSOInUKuZJbqw6Ismi5Av9MGIJdUn3CU-TuZo0F0BX2S7haA7FANhedKLAJw; expires=Sat, 02-Jan-2027 13:20:23 GMT; path=/; domain=.google.com; HttpOnly"
+    },
+    {
+      "module": "Cookie",
+      "severity": "medium",
+      "title": "Cookie Missing HttpOnly Flag: __Secure-STRP",
+      "description": "The \"__Secure-STRP\" cookie does not have the HttpOnly flag",
+      "recommendation": "Set HttpOnly flag to prevent JavaScript access to cookies",
+      "evidence": "Cookie: __Secure-STRP=ANmZwa1K2kDpw2dDJJXYrsYPmjz0-B5R0ITSWl08rDhOtrQ28yt4C3PikeqQq4EN22v-Hh08pjpF4ryteyRNM0WeKntojWgDvA; expires=Fri, 03-Jul-2026 13:25:23 GMT; path=/; domain=.google.com; Secure; SameSite=strict"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Content-Security-Policy",
+      "description": "Prevents XSS and data injection attacks by controlling resource loading",
+      "recommendation": "Implement Content-Security-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Robots",
+      "severity": "low",
+      "title": "Sensitive Path in robots.txt: /api",
+      "description": "Sensitive path disallowed: /maps/api/js/",
+      "recommendation": "This may reveal sensitive directories to attackers",
+      "evidence": "/maps/api/js/"
+    },
+    {
+      "module": "Robots",
+      "severity": "low",
+      "title": "Sensitive Path in robots.txt: /test",
+      "description": "Sensitive path disallowed: /urchin_test/",
+      "recommendation": "This may reveal sensitive directories to attackers",
+      "evidence": "/urchin_test/"
+    },
+    {
+      "module": "Robots",
+      "severity": "low",
+      "title": "Sensitive Path in robots.txt: /db",
+      "description": "Sensitive path disallowed: /maps/reserve/feedback",
+      "recommendation": "This may reveal sensitive directories to attackers",
+      "evidence": "/maps/reserve/feedback"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "low",
+      "title": "SSL Certificate Expiring",
+      "description": "Certificate expires in 65 days",
+      "recommendation": "Plan to renew your SSL certificate",
+      "evidence": "Expires on 2026-09-07 08:41:53"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: gws",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "gws"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Referrer-Policy",
+      "description": "Controls how much referrer information is shared",
+      "recommendation": "Implement Referrer-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Prevents MIME type sniffing",
+      "recommendation": "Implement X-Content-Type-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.57ms, HTTP: 500.97ms, HTTPS: 593.99ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.57ms, TTFB=500.97ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "Directory Scan Complete",
+      "description": "Found 0 critical, 0 high, 5 medium, 0 restricted paths",
+      "recommendation": "Review exposed paths and restrict access where needed",
+      "evidence": ""
+    },
+    {
+      "module": "Sitemap",
+      "severity": "info",
+      "title": "Sitemap Found",
+      "description": "Sitemap at /sitemap.xml contains 21 URLs",
+      "recommendation": "Ensure sitemap is up to date",
+      "evidence": "21 pages indexed"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Sitemaps Found",
+      "description": "Found 1 sitemap(s)",
+      "recommendation": "Review sitemaps for completeness",
+      "evidence": "https://www.google.com/sitemap.xml"
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "Disallowed Paths Found",
+      "description": "Found 177 disallowed paths",
+      "recommendation": "Review disallowed paths for sensitive information",
+      "evidence": "/search, /sdch, /groups, /index.html?, /?, /?hl=*&, /?hl=*&*&gws_rd=ssl, /imgres, /u/, /setprefs"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "OPTIONS Method Not Supported",
+      "description": "Server did not return Allow or Public headers",
+      "recommendation": "This is generally safe, but verify manually",
+      "evidence": ""
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "No Technologies Detected",
+      "description": "Could not identify specific technologies",
+      "recommendation": "This may indicate good security practices",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 8 A record(s): 142.251.153.119, 142.251.151.119, 142.251.155.119",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "CORS",
+      "severity": "info",
+      "title": "No CORS Headers",
+      "description": "No Access-Control-Allow-Origin header found",
+      "recommendation": "CORS is not enabled (this may be intentional)",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "Modern TLS Version",
+      "description": "Using TLS 1.3 (latest version)",
+      "recommendation": "Excellent! Continue using TLS 1.3",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "info",
+      "title": "X-Frame-Options Properly Configured",
+      "description": "X-Frame-Options set to SAMEORIGIN",
+      "recommendation": "Continue to maintain this header",
+      "evidence": "SAMEORIGIN"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: NID",
+      "description": "The \"NID\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: NID=532=YtD4CgSX1fONuixI3fBns3dlpJ8-FdmpsybKW75ydM51nJ4W4T1TYe88xOO15l8k1rzGyzr2WJ0bojn0CqvBHkipWWERRBwSsrDtvN-xikdHRcr0VxL3M7OSm2lmxlxdKuzabqcaxAu6LV9RVOlagXP23gMHSOInUKuZJbqw6Ismi5Av9MGIJdUn3CU-TuZo0F0BX2S7haA7FANhedKLAJw; expires=Sat, 02-Jan-2027 13:20:23 GMT; path=/; domain=.google.com; HttpOnly"
+    }
+  ],
+  "generated_at": "2026-07-03T19:21:09.193330"
+}

@@ -1,0 +1,282 @@
+{
+  "scan_id": "7c4bd5c4-f0d9-4dc3-ad62-16d6076c6fb4",
+  "website": {
+    "name": "CEGIS ERP",
+    "url": "https://erp.cegisbd.com/SATLoginUser"
+  },
+  "scan_info": {
+    "type": "full",
+    "status": "completed",
+    "started_at": "2026-07-03T15:53:33.639282+00:00",
+    "completed_at": "2026-07-03T15:54:14.734228+00:00",
+    "duration": 41.094946,
+    "security_score": 0
+  },
+  "summary": {
+    "total_vulnerabilities": 30,
+    "by_severity": {
+      "critical": 3,
+      "high": 2,
+      "medium": 8,
+      "low": 9,
+      "info": 8
+    },
+    "by_module": {
+      "Port": 1,
+      "RateLimit": 1,
+      "DNS": 4,
+      "CORS": 4,
+      "Header": 10,
+      "Performance": 1,
+      "Directory": 1,
+      "Robots": 1,
+      "HTTPMethods": 2,
+      "Technology": 1,
+      "SSL": 2,
+      "Cookie": 2
+    }
+  },
+  "vulnerabilities": [
+    {
+      "module": "Port",
+      "severity": "medium",
+      "title": "Open Port: 443 (HTTPS)",
+      "description": "Port 443 (HTTPS) is open",
+      "recommendation": "Close port 443 if HTTPS is not needed",
+      "evidence": "Port 443 responded"
+    },
+    {
+      "module": "RateLimit",
+      "severity": "medium",
+      "title": "No Rate Limiting Detected",
+      "description": "Server did not throttle 15 rapid requests",
+      "recommendation": "Implement rate limiting to prevent DoS attacks",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "Missing DMARC Record",
+      "description": "Could not find DMARC record",
+      "recommendation": "Add DMARC record to improve email security",
+      "evidence": ""
+    },
+    {
+      "module": "DNS",
+      "severity": "medium",
+      "title": "No DKIM Records Found",
+      "description": "No DKIM records found for common selectors",
+      "recommendation": "Configure DKIM to improve email deliverability",
+      "evidence": "Checked selectors: default, google, selector1, selector2, dkim"
+    },
+    {
+      "module": "CORS",
+      "severity": "medium",
+      "title": "Dangerous CORS Method: DELETE",
+      "description": "CORS allows DELETE method from cross-origin",
+      "recommendation": "Restrict DELETE method if not needed",
+      "evidence": "Allow-Methods: GET, PUT, POST, DELETE, HEAD, OPTIONS"
+    },
+    {
+      "module": "CORS",
+      "severity": "medium",
+      "title": "Dangerous CORS Method: PUT",
+      "description": "CORS allows PUT method from cross-origin",
+      "recommendation": "Restrict PUT method if not needed",
+      "evidence": "Allow-Methods: GET, PUT, POST, DELETE, HEAD, OPTIONS"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Strict-Transport-Security",
+      "description": "Enforces HTTPS connections and prevents SSL stripping",
+      "recommendation": "Implement Strict-Transport-Security header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "medium",
+      "title": "Missing Content-Security-Policy",
+      "description": "Prevents XSS and data injection attacks by controlling resource loading",
+      "recommendation": "Implement Content-Security-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "DNS",
+      "severity": "low",
+      "title": "No MX Records",
+      "description": "No MX records configured",
+      "recommendation": "Add MX records if email services are needed",
+      "evidence": ""
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Technology Information Disclosure",
+      "description": "X-Powered-By reveals: ASP.NET",
+      "recommendation": "Remove X-Powered-By header",
+      "evidence": "ASP.NET"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Server Information Disclosure",
+      "description": "Server header reveals: Microsoft-IIS/10.0",
+      "recommendation": "Remove or obfuscate the Server header",
+      "evidence": "Microsoft-IIS/10.0"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "description": "Controls cross-origin resource sharing",
+      "recommendation": "Implement Cross-Origin-Resource-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "description": "Controls cross-origin window interactions",
+      "recommendation": "Implement Cross-Origin-Opener-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "description": "Controls cross-origin resource embedding",
+      "recommendation": "Implement Cross-Origin-Embedder-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing Permissions-Policy",
+      "description": "Controls which browser features and APIs can be used",
+      "recommendation": "Implement Permissions-Policy header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Content-Type-Options",
+      "description": "Prevents MIME type sniffing",
+      "recommendation": "Implement X-Content-Type-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Header",
+      "severity": "low",
+      "title": "Missing X-Frame-Options",
+      "description": "Prevents clickjacking by controlling iframe embedding",
+      "recommendation": "Implement X-Frame-Options header with appropriate values",
+      "evidence": "Header not present in response"
+    },
+    {
+      "module": "Performance",
+      "severity": "info",
+      "title": "Performance Metrics",
+      "description": "DNS: 0.39ms, HTTP: 299.35ms, HTTPS: 408.39ms",
+      "recommendation": "Monitor performance for optimal user experience",
+      "evidence": "DNS=0.39ms, TTFB=299.35ms"
+    },
+    {
+      "module": "Directory",
+      "severity": "info",
+      "title": "No Exposed Directories Found",
+      "description": "No common sensitive paths were found accessible",
+      "recommendation": "Good security practice - all sensitive paths are properly protected",
+      "evidence": ""
+    },
+    {
+      "module": "Robots",
+      "severity": "info",
+      "title": "No robots.txt Found",
+      "description": "No robots.txt file found at /robots.txt",
+      "recommendation": "Add a robots.txt file to guide crawlers",
+      "evidence": ""
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "info",
+      "title": "HTTP Methods Detected",
+      "description": "Allowed methods: GET, HEAD, OPTIONS, TRACE",
+      "recommendation": "Review allowed methods for security",
+      "evidence": "GET, HEAD, OPTIONS, TRACE"
+    },
+    {
+      "module": "Technology",
+      "severity": "info",
+      "title": "Technologies Detected",
+      "description": "Found 2 technologies",
+      "recommendation": "Review technologies for security implications",
+      "evidence": "ASP.NET, Microsoft IIS"
+    },
+    {
+      "module": "DNS",
+      "severity": "info",
+      "title": "A Records Found",
+      "description": "Found 1 A record(s): 202.53.173.182",
+      "recommendation": "Ensure A records point to correct IP addresses",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "TLS 1.2 Detected",
+      "description": "Using TLS 1.2 (secure but not latest)",
+      "recommendation": "Consider upgrading to TLS 1.3 for better performance",
+      "evidence": ""
+    },
+    {
+      "module": "SSL",
+      "severity": "info",
+      "title": "SSL Certificate Valid",
+      "description": "Certificate valid for 170 more days",
+      "recommendation": "Continue to monitor certificate expiry",
+      "evidence": "Expires on 2026-12-20 23:59:59"
+    },
+    {
+      "module": "CORS",
+      "severity": "high",
+      "title": "Permissive CORS Preflight",
+      "description": "Server accepts CORS requests from arbitrary origins",
+      "recommendation": "Restrict CORS to trusted origins only",
+      "evidence": "Allow-Origin: *"
+    },
+    {
+      "module": "Cookie",
+      "severity": "high",
+      "title": "Cookie Missing Secure Flag: ASP.NET_SessionId",
+      "description": "The \"ASP.NET_SessionId\" cookie does not have the Secure flag set",
+      "recommendation": "Set Secure flag on all cookies to prevent transmission over HTTP",
+      "evidence": "Cookie: ASP.NET_SessionId=ve21cgd0rccevfuc1o4olnih; path=/; HttpOnly; SameSite=Lax"
+    },
+    {
+      "module": "HTTPMethods",
+      "severity": "critical",
+      "title": "Dangerous Method Enabled: TRACE",
+      "description": "TRACE method is allowed. This can be used for cross-site tracing attacks.",
+      "recommendation": "Disable TRACE method immediately",
+      "evidence": "TRACE found in Allow header"
+    },
+    {
+      "module": "CORS",
+      "severity": "critical",
+      "title": "Dangerous CORS Configuration",
+      "description": "Access-Control-Allow-Origin: * with credentials enabled",
+      "recommendation": "Never use wildcard origin with credentials. Specify exact origins.",
+      "evidence": "Allow-Origin: *, Allow-Credentials: true"
+    },
+    {
+      "module": "Cookie",
+      "severity": "critical",
+      "title": "Sensitive Cookie Missing Protection: ASP.NET_SessionId",
+      "description": "Sensitive cookie \"ASP.NET_SessionId\" lacks proper security flags",
+      "recommendation": "Ensure Secure, HttpOnly, and SameSite are set on sensitive cookies",
+      "evidence": "Cookie: ASP.NET_SessionId=ve21cgd0rccevfuc1o4olnih; path=/; HttpOnly; SameSite=Lax"
+    }
+  ],
+  "generated_at": "2026-07-03T21:54:14.744585"
+}

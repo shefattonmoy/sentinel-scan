@@ -1,0 +1,65 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 8443 (HTTPS-Alt),Port 8443 (HTTPS-Alt) is open,Close port 8443 if HTTPS-Alt is not needed,Port 8443 responded
+Port,medium,Open Port: 8080 (HTTP-Alt),Port 8080 (HTTP-Alt) is open,Close port 8080 if HTTP-Alt is not needed,Port 8080 responded
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+Directory,medium,Exposed Path: /health,Path /health returned HTTP 301,Review if /health should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /sitemap.xml,Path /sitemap.xml returned HTTP 200,Review if /sitemap.xml should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /robots.txt,Path /robots.txt returned HTTP 200,Review if /robots.txt should be publicly accessible,HTTP 200
+Directory,medium,Exposed Path: /uploads,Path /uploads returned HTTP 301,Review if /uploads should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /wp-content,Path /wp-content returned HTTP 301,Review if /wp-content should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /dev,Path /dev returned HTTP 301,Review if /dev should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /staging,Path /staging returned HTTP 301,Review if /staging should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /test,Path /test returned HTTP 301,Review if /test should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /debug,Path /debug returned HTTP 301,Review if /debug should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /docs,Path /docs returned HTTP 301,Review if /docs should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /swagger,Path /swagger returned HTTP 301,Review if /swagger should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /graphql,Path /graphql returned HTTP 301,Review if /graphql should be publicly accessible,HTTP 301
+Directory,medium,Exposed Path: /api,Path /api returned HTTP 301,Review if /api should be publicly accessible,HTTP 301
+Redirect,medium,Mixed Content Detected,Page loads resources over HTTP,Use HTTPS for all resources,HTTP resources loaded on HTTPS page
+DNS,medium,Missing DMARC Record,Could not find DMARC record,Add DMARC record to improve email security,
+DNS,medium,No DKIM Records Found,No DKIM records found for common selectors,Configure DKIM to improve email deliverability,"Checked selectors: default, google, selector1, selector2, dkim"
+Cookie,medium,Cookie Missing HttpOnly Flag: kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity,"The ""kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity"" cookie does not have the HttpOnly flag",Set HttpOnly flag to prevent JavaScript access to cookies,"Cookie: kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity=CiYyNDA3MDM5OTE2Nzg0MjYyMTc2Mjc0MTIzNjMwMzExNTA5NDA1M1IOCMGIkb7yMyoDVkE2MALwAcGIkb7yMw==; Domain=.cloudflare.com; Expires=Mon, 02 Aug 2027 11:36:41 GMT; Path=/; Secure; SameSite=Lax"
+Cookie,medium,Cookie Missing SameSite Attribute: _ga,"The ""_ga"" cookie does not specify SameSite attribute",Set SameSite to Lax or Strict to prevent CSRF attacks,"Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+Cookie,medium,Cookie Missing HttpOnly Flag: _ga,"The ""_ga"" cookie does not have the HttpOnly flag",Set HttpOnly flag to prevent JavaScript access to cookies,"Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+Header,medium,CSP Contains Unsafe Directives,"CSP uses: unsafe-inline, unsafe-eval","Remove unsafe-inline and unsafe-eval, use nonces or hashes instead",default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com wss://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https:; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests
+Directory,low,Restricted Path: /.DS_Store,Path /.DS_Store returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+Directory,low,Restricted Path: /phpinfo.php,Path /phpinfo.php returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+Directory,low,Restricted Path: /.htaccess,Path /.htaccess returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+Directory,low,Restricted Path: /.svn,Path /.svn returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+Directory,low,Restricted Path: /.env,Path /.env returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+Directory,low,Restricted Path: /.git,Path /.git returns HTTP 403 (Forbidden),"Access is restricted, verify it requires authentication",HTTP 403
+DNS,low,No MX Records,No MX records configured,Add MX records if email services are needed,
+SSL,low,SSL Certificate Expiring,Certificate expires in 33 days,Plan to renew your SSL certificate,Expires on 2026-08-05 17:54:15
+Header,low,Server Information Disclosure,Server header reveals: cloudflare,Remove or obfuscate the Server header,cloudflare
+Header,low,Missing Cross-Origin-Embedder-Policy,Controls cross-origin resource embedding,Implement Cross-Origin-Embedder-Policy header with appropriate values,Header not present in response
+Performance,info,Performance Metrics,"DNS: 0.41ms, HTTP: 1072.82ms, HTTPS: 4262.76ms",Monitor performance for optimal user experience,"DNS=0.41ms, TTFB=1072.82ms"
+Directory,info,Directory Scan Complete,"Found 7 critical, 8 high, 13 medium, 6 restricted paths",Review exposed paths and restrict access where needed,
+Sitemap,info,Sitemap Found,Sitemap at /sitemap.xml contains 363 URLs,Ensure sitemap is up to date,363 pages indexed
+Robots,info,Sitemaps Found,Found 1 sitemap(s),Review sitemaps for completeness,https://www.cloudflare.com/sitemap.xml
+HTTPMethods,info,OPTIONS Method Not Supported,Server did not return Allow or Public headers,"This is generally safe, but verify manually",
+Technology,info,Technologies Detected,Found 3 technologies,Review technologies for security implications,"Google Analytics, Astro v6.3.7, Cloudflare"
+DNS,info,Nameservers Found,"2 nameservers configured: vin.ns.cloudflare.com., jule.ns.cloudflare.com.",Ensure nameservers are properly configured,
+DNS,info,A Records Found,"Found 2 A record(s): 104.16.123.96, 104.16.124.96",Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,Modern TLS Version,Using TLS 1.3 (latest version),Excellent! Continue using TLS 1.3,
+Header,info,X-Frame-Options Properly Configured,X-Frame-Options set to SAMEORIGIN,Continue to maintain this header,SAMEORIGIN
+Header,info,Strong HSTS Configuration,HSTS enabled with max-age=31536000 seconds,Continue to maintain strong HSTS policy,max-age=31536000; includeSubDomains
+Directory,high,Exposed Admin Path: /.well-known/security.txt,Administrative path /.well-known/security.txt is accessible (HTTP 200),Restrict access to /.well-known/security.txt,HTTP 200
+Directory,high,Exposed Admin Path: /server-status,Administrative path /server-status is accessible (HTTP 301),Restrict access to /server-status,HTTP 301
+Directory,high,Exposed Admin Path: /actuator,Administrative path /actuator is accessible (HTTP 301),Restrict access to /actuator,HTTP 301
+Directory,high,Exposed Admin Path: /console,Administrative path /console is accessible (HTTP 301),Restrict access to /console,HTTP 301
+Directory,high,Exposed Admin Path: /login,Administrative path /login is accessible (HTTP 301),Restrict access to /login,HTTP 301
+Directory,high,Exposed Admin Path: /administrator,Administrative path /administrator is accessible (HTTP 301),Restrict access to /administrator,HTTP 301
+Directory,high,Exposed Admin Path: /wp-admin,Administrative path /wp-admin is accessible (HTTP 301),Restrict access to /wp-admin,HTTP 301
+Directory,high,Exposed Admin Path: /admin,Administrative path /admin is accessible (HTTP 301),Restrict access to /admin,HTTP 301
+DNS,high,Missing SPF Record,No SPF record found,Configure SPF record to prevent email spoofing,No SPF record in TXT records
+Cookie,high,Cookie Missing Secure Flag: _ga,"The ""_ga"" cookie does not have the Secure flag set",Set Secure flag on all cookies to prevent transmission over HTTP,"Cookie: _ga=GA1.1.9d24b4d1-fc0e-4120-93fa-9d3f781f2653; Domain=.cloudflare.com; Expires=Tue, 03 Aug 2027 11:36:41 GMT; Path=/"
+Directory,critical,Exposed Sensitive Path: /phpmyadmin,Sensitive path /phpmyadmin is publicly accessible (HTTP 301),Immediately restrict access to /phpmyadmin,HTTP 301
+Directory,critical,Exposed Sensitive Path: /db,Sensitive path /db is publicly accessible (HTTP 301),Immediately restrict access to /db,HTTP 301
+Directory,critical,Exposed Sensitive Path: /database,Sensitive path /database is publicly accessible (HTTP 301),Immediately restrict access to /database,HTTP 301
+Directory,critical,Exposed Sensitive Path: /sql,Sensitive path /sql is publicly accessible (HTTP 301),Immediately restrict access to /sql,HTTP 301
+Directory,critical,Exposed Sensitive Path: /dump,Sensitive path /dump is publicly accessible (HTTP 301),Immediately restrict access to /dump,HTTP 301
+Directory,critical,Exposed Sensitive Path: /config,Sensitive path /config is publicly accessible (HTTP 301),Immediately restrict access to /config,HTTP 301
+Directory,critical,Exposed Sensitive Path: /backup,Sensitive path /backup is publicly accessible (HTTP 301),Immediately restrict access to /backup,HTTP 301

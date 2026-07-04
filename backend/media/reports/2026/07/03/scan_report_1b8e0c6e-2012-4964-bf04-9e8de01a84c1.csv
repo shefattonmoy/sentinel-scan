@@ -1,0 +1,58 @@
+module,severity,title,description,recommendation,evidence
+Port,medium,Open Port: 8443 (HTTPS-Alt),Port 8443 (HTTPS-Alt) is open,Close port 8443 if HTTPS-Alt is not needed,Port 8443 responded
+Port,medium,Open Port: 8080 (HTTP-Alt),Port 8080 (HTTP-Alt) is open,Close port 8080 if HTTP-Alt is not needed,Port 8080 responded
+Port,medium,Open Port: 443 (HTTPS),Port 443 (HTTPS) is open,Close port 443 if HTTPS is not needed,Port 443 responded
+Port,medium,Open Port: 80 (HTTP),Port 80 (HTTP) is open,Close port 80 if HTTP is not needed,Port 80 responded
+RateLimit,medium,No Rate Limiting Detected,Server did not throttle 15 rapid requests,Implement rate limiting to prevent DoS attacks,
+Directory,medium,Exposed Path: /dump,Path /dump returned HTTP 403,Restrict access to /dump,HTTP 403
+Directory,medium,Exposed Path: /sql,Path /sql returned HTTP 403,Restrict access to /sql,HTTP 403
+Directory,medium,Exposed Path: /database,Path /database returned HTTP 403,Restrict access to /database,HTTP 403
+Directory,medium,Exposed Path: /db,Path /db returned HTTP 403,Restrict access to /db,HTTP 403
+Directory,medium,Exposed Path: /uploads,Path /uploads returned HTTP 403,Restrict access to /uploads,HTTP 403
+Directory,medium,Exposed Path: /wp-content,Path /wp-content returned HTTP 403,Restrict access to /wp-content,HTTP 403
+Directory,medium,Exposed Path: /console,Path /console returned HTTP 403,Restrict access to /console,HTTP 403
+Directory,medium,Exposed Path: /health,Path /health returned HTTP 403,Restrict access to /health,HTTP 403
+Directory,medium,Exposed Path: /actuator,Path /actuator returned HTTP 403,Restrict access to /actuator,HTTP 403
+Directory,medium,Exposed Path: /server-status,Path /server-status returned HTTP 403,Restrict access to /server-status,HTTP 403
+Directory,medium,Exposed Path: /crossdomain.xml,Path /crossdomain.xml returned HTTP 403,Restrict access to /crossdomain.xml,HTTP 403
+Directory,medium,Exposed Path: /sitemap.xml,Path /sitemap.xml returned HTTP 403,Restrict access to /sitemap.xml,HTTP 403
+Directory,medium,Exposed Path: /dev,Path /dev returned HTTP 403,Restrict access to /dev,HTTP 403
+Directory,medium,Exposed Path: /staging,Path /staging returned HTTP 403,Restrict access to /staging,HTTP 403
+Directory,medium,Exposed Path: /test,Path /test returned HTTP 403,Restrict access to /test,HTTP 403
+Directory,medium,Exposed Path: /debug,Path /debug returned HTTP 403,Restrict access to /debug,HTTP 403
+Directory,medium,Exposed Path: /docs,Path /docs returned HTTP 403,Restrict access to /docs,HTTP 403
+Directory,medium,Exposed Path: /swagger,Path /swagger returned HTTP 403,Restrict access to /swagger,HTTP 403
+Directory,medium,Exposed Path: /graphql,Path /graphql returned HTTP 403,Restrict access to /graphql,HTTP 403
+Directory,medium,Exposed Path: /api,Path /api returned HTTP 403,Restrict access to /api,HTTP 403
+Directory,medium,Exposed Path: /phpmyadmin,Path /phpmyadmin returned HTTP 403,Restrict access to /phpmyadmin,HTTP 403
+Directory,medium,Exposed Path: /phpinfo.php,Path /phpinfo.php returned HTTP 403,Restrict access to /phpinfo.php,HTTP 403
+Directory,medium,Exposed Path: /config,Path /config returned HTTP 403,Restrict access to /config,HTTP 403
+Directory,medium,Exposed Path: /backup,Path /backup returned HTTP 403,Restrict access to /backup,HTTP 403
+Directory,medium,Exposed Path: /.htaccess,Path /.htaccess returned HTTP 403,Restrict access to /.htaccess,HTTP 403
+Directory,medium,Exposed Path: /.svn,Path /.svn returned HTTP 403,Restrict access to /.svn,HTTP 403
+Directory,medium,Exposed Path: /.env,Path /.env returned HTTP 403,Restrict access to /.env,HTTP 403
+Directory,medium,Exposed Path: /.git,Path /.git returned HTTP 403,Restrict access to /.git,HTTP 403
+Directory,medium,Exposed Path: /administrator,Path /administrator returned HTTP 403,Restrict access to /administrator,HTTP 403
+Directory,medium,Exposed Path: /wp-admin,Path /wp-admin returned HTTP 403,Restrict access to /wp-admin,HTTP 403
+Directory,medium,Exposed Path: /login,Path /login returned HTTP 403,Restrict access to /login,HTTP 403
+Directory,medium,Exposed Path: /admin,Path /admin returned HTTP 403,Restrict access to /admin,HTTP 403
+Header,medium,Missing Strict-Transport-Security,Enforces HTTPS connections and prevents SSL stripping,Implement Strict-Transport-Security header with appropriate values,Header not present in response
+Header,medium,CSP Contains Unsafe Directives,"CSP uses: unsafe-inline, unsafe-eval","Remove unsafe-inline and unsafe-eval, use nonces or hashes instead",default-src 'none'; script-src 'nonce-bSMWWfqP8WufqcKXvrN6sR' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'
+Cookie,low,No Cookies Set,No cookies found in response headers,"If using cookies, ensure proper security flags are set",
+SSL,low,SSL Certificate Expiring,Certificate expires in 72 days,Plan to renew your SSL certificate,Expires on 2026-09-13 18:56:05
+Header,low,Server Information Disclosure,Server header reveals: cloudflare,Remove or obfuscate the Server header,cloudflare
+Performance,info,Performance Metrics,"DNS: 3.99ms, HTTP: 702.85ms, HTTPS: 645.13ms",Monitor performance for optimal user experience,"DNS=3.99ms, TTFB=702.85ms"
+HTTPMethods,info,OPTIONS Method Not Supported,Server did not return Allow or Public headers,"This is generally safe, but verify manually",
+Technology,info,Technologies Detected,Found 1 technologies,Review technologies for security implications,Cloudflare
+DNS,info,Nameservers Found,"2 nameservers configured: adrian.ns.cloudflare.com., karl.ns.cloudflare.com.",Ensure nameservers are properly configured,
+DNS,info,DMARC Record Found,DMARC record: v=DMARC1; p=quarantine; rua=mailto:scotthelme-d@dmarc.report-uri.com; ruf=mailto:scotthelme-d@dmarc.report-uri.com; aspf=r; adkim=r,Review DMARC policy,
+DNS,info,DMARC Policy: Quarantine,DMARC configured with quarantine policy,Consider upgrading to reject policy,
+DNS,info,DKIM Record Found,DKIM record found for selector: google,Maintain DKIM configuration,
+DNS,info,SPF Record Found (SoftFail),SPF record uses ~all (softfail): v=spf1 include:spf.messagingengine.com include:_spf.google.com ~all,Consider using -all (hardfail) for stronger protection,
+DNS,info,MX Records Found,"Found MX records: 1 aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 5 alt2.aspmx.l.google.com., 10 alt3.aspmx.l.google.com., 10 alt4.aspmx.l.google.com.",Ensure MX records point to correct mail servers,
+DNS,info,A Records Found,"Found 2 A record(s): 104.18.25.239, 104.18.24.239",Ensure A records point to correct IP addresses,
+CORS,info,No CORS Headers,No Access-Control-Allow-Origin header found,CORS is not enabled (this may be intentional),
+SSL,info,Modern TLS Version,Using TLS 1.3 (latest version),Excellent! Continue using TLS 1.3,
+Header,info,X-Frame-Options Properly Configured,X-Frame-Options set to SAMEORIGIN,Continue to maintain this header,SAMEORIGIN
+Directory,high,Exposed Path: /robots.txt,Path /robots.txt returned HTTP 200,Restrict access to /robots.txt,HTTP 200
+DNS,critical,Sensitive Information in TXT Record,TXT record may contain sensitive data: key,Remove sensitive information from DNS TXT records,keybase-site-verification=A02HdX9eUIIgkej7_ytW-tyWDQSKJil2mlg2OlawkEA
